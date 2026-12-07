@@ -48,6 +48,15 @@ for json in src/js/*.json; do
     fi
 done
 
+# 3.2 Копируем файлы PWA (manifest.json и sw.js) в корень dist
+for pwa_file in src/manifest.json src/sw.js; do
+    if [ -f "$pwa_file" ]; then
+        filename=$(basename "$pwa_file")
+        echo "  - Копирование PWA файла $filename"
+        tr -d '\r' < "$pwa_file" > "dist/$filename"
+    fi
+done
+
 # 4. Копируем ассеты (картинки, шрифты), если они есть
 if [ -d "src/assets" ]; then
     echo "Копирование медиа-файлов..."
